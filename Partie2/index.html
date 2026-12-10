@@ -45,62 +45,62 @@
 </head>
 <body class="min-h-full flex flex-col font-sans bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased selection:bg-emerald-500 selection:text-white transition-colors duration-200">
 
-    <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 shadow-sm backdrop-blur-md transition-colors duration-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+  <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 shadow-sm backdrop-blur-md transition-colors duration-200">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
             
-            <!-- Jiha dyal L-Issr : Bouton Retour Accueil + Logo + Titre -->
-            <div class="flex items-center space-x-3">
-                <a href="../index.html" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-emerald-400 dark:hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all flex items-center gap-2 text-xs sm:text-sm font-semibold shadow-sm" title="Retour au choix des parties">
+            <!-- Jiha dyal L-Issr : Retour + Logo + Titre (b min-w-0 bach ma y-khrjch mn l-écran) -->
+            <div class="flex items-center space-x-2 sm:space-x-3 min-w-0 flex-1">
+                <a href="../index.html" class="p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-emerald-400 transition-all flex items-center gap-1.5 text-xs sm:text-sm font-semibold shadow-sm shrink-0" title="Retour au choix des parties">
                     <i class="fa-solid fa-arrow-left"></i>
                     <span class="hidden sm:inline">Accueil</span>
                 </a>
 
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shrink-0">
-                    <i class="fa-solid fa-calendar-check text-lg"></i>
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shrink-0">
+                    <i class="fa-solid fa-calendar-check text-base sm:text-lg"></i>
                 </div>
 
-                <div class="min-w-0">
-                    <div class="flex items-center space-x-2">
-                        <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-100 dark:border-emerald-800">
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center space-x-1.5">
+                        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-100 dark:border-emerald-800 shrink-0">
                             Module 202
                         </span>
-                        <span class="text-xs text-slate-400 font-medium">Partie 2</span>
+                        <span class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Partie 2</span>
                     </div>
-                    <h1 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-tight truncate">
-                        Planification, PERT, MPM & Calcul des Marges
+                    <h1 class="text-xs sm:text-base font-bold text-slate-900 dark:text-white leading-tight truncate">
+                        Planification, PERT, MPM & Marges
                     </h1>
                 </div>
             </div>
 
-            <!-- Jiha dyal L-Ymn : Formules + Controls + Thème -->
-            <div class="flex items-center space-x-2 sm:space-x-3">
+            <!-- Jiha dyal L-Ymn : Formules + Controls + Thème (b shrink-0 bach dima y-bano) -->
+            <div class="flex items-center space-x-1.5 sm:space-x-3 shrink-0">
                 
-                <!-- Bouton Mémo Formules (Visible uniquement en Mode Entraînement) -->
-                <button id="btn-formulas-modal" onclick="openFormulasModal()" class="hidden px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-all flex items-center gap-1.5 text-xs font-bold shadow-sm" title="Aide-mémoire des formules">
+                <!-- Bouton Mémo Formules -->
+                <button id="btn-formulas-modal" onclick="openFormulasModal()" class="p-2 sm:px-3 sm:py-2 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 transition-all flex items-center gap-1.5 text-xs font-bold shadow-sm" title="Aide-mémoire des formules">
                     <i class="fa-solid fa-square-root-variable"></i>
                     <span class="hidden md:inline">Formules</span>
                 </button>
 
                 <!-- Controls actifs pendant le Quiz -->
-                <div id="header-quiz-controls" class="hidden flex items-center space-x-2 sm:space-x-3">
-                    <div id="quiz-mode-pill" class="hidden sm:flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                <div id="header-quiz-controls" class="hidden flex items-center space-x-1.5 sm:space-x-3">
+                    <div id="quiz-mode-pill" class="hidden md:flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                         <i class="fa-solid fa-bolt text-emerald-500"></i>
                         <span id="quiz-mode-label">Mode Entraînement</span>
                     </div>
 
-                    <div id="quiz-timer-badge" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-mono text-xs sm:text-sm font-semibold">
-                        <i class="fa-regular fa-clock text-emerald-600 dark:text-emerald-400"></i>
+                    <div id="quiz-timer-badge" class="flex items-center space-x-1.5 px-2 sm:px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 font-mono text-xs sm:text-sm font-semibold">
+                        <i class="fa-regular fa-clock text-emerald-600"></i>
                         <span id="quiz-timer-text">--:--</span>
                     </div>
 
-                    <button onclick="confirmExitQuiz()" class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors" title="Quitter le quiz">
+                    <button onclick="confirmExitQuiz()" class="p-2 text-slate-400 hover:text-rose-600 rounded-lg transition-colors" title="Quitter le quiz">
                         <i class="fa-solid fa-arrow-right-from-bracket"></i>
                     </button>
                 </div>
 
                 <!-- Bouton Thème Sombre / Clair -->
-                <button id="theme-toggle-btn" onclick="toggleTheme()" class="p-2.5 w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:border-emerald-400 transition-all flex items-center justify-center cursor-pointer shadow-sm shrink-0" title="Changer le thème">
+                <button id="theme-toggle-btn" onclick="toggleTheme()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:border-emerald-400 transition-all flex items-center justify-center cursor-pointer shadow-sm shrink-0" title="Changer le thème">
                     <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
                 </button>
             </div>
@@ -129,9 +129,9 @@
                         <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
                             Module 202 : Planification & Ordonnancement (Partie 2)
                         </h2>
-                        <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-xl">
-                            Testez vos compétences sur la <strong>Partie 2</strong> : découpage WBS, estimation PERT ($DM$), Jours-Homme, réseaux MPM & PERT, diagramme de Gantt, chemin critique, marges ($ML$/$MT$) et coûts.
-                        </p>
+                            <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-xl">
+                                Testez vos compétences sur la <strong>Partie 2</strong> : découpage WBS, estimation PERT (DM), Jours-Homme, réseaux MPM & PERT, diagramme de Gantt, chemin critique, marges (ML/MT) et coûts.
+                            </p>
                     </div>
                 </div>
 

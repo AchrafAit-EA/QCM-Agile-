@@ -102,3 +102,9 @@ html.dark .text-amber-700,
 html.dark .text-amber-600 {
     color: #fcd34d !important;
 }
+
+/* Empêcher tout débordement horizontal sur mobile */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
