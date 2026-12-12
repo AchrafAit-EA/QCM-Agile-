@@ -1022,3 +1022,5 @@ initTheme();
     if (activeQuestionsPool.length === 20 && finalPts > prevBest) {
         localStorage.setItem('bestScore_p1', finalPts);
     }
+    // Sauvegarde automatique dans MySQL (Partie 1 = partie_id 1)
+    saveScoreToBackend(1, finalPts, activeQuestionsPool.length, typeof elapsedSeconds !== 'undefined' ? elapsedSeconds : 0); 

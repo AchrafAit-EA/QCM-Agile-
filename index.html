@@ -38,6 +38,10 @@
     </script>
 
     <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
         .bg-grid-pattern {
             background-image: linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
                               linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
@@ -52,30 +56,34 @@
 <body class="min-h-full flex flex-col font-sans bg-slate-50 dark:bg-[#090d16] text-slate-800 dark:text-slate-100 antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-200 bg-grid-pattern">
 
     <!-- Barre de navigation supérieure -->
-    <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800 backdrop-blur-md transition-colors duration-200">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header class="sticky top-0 z-40 w-full bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800 backdrop-blur-md transition-colors duration-200">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
             
-            <!-- Logo & Titre du Module -->
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
-                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+            <!-- Logo & Titre du Module (b min-w-0 flex-1 bach ma y-dfech l-écran f téléphone) -->
+            <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0 flex-1">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 shrink-0">
+                    <i class="fa-solid fa-graduation-cap text-base sm:text-lg"></i>
                 </div>
-                <div>
+                <div class="min-w-0 flex-1">
                     <div class="flex items-center space-x-2">
-                        <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 shrink-0">
                             OFPPT • DD Full Stack
                         </span>
                     </div>
-                    <h1 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-tight">
+                    <h1 class="text-xs sm:text-base font-bold text-slate-900 dark:text-white leading-tight truncate">
                         Module 202 : Adopter l'approche agile
                     </h1>
                 </div>
             </div>
 
-            <!-- Bouton Mode Sombre / Clair -->
-            <button id="theme-toggle-btn" onclick="toggleTheme()" class="p-2.5 w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all flex items-center justify-center cursor-pointer shadow-sm" title="Changer le thème">
-                <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
-            </button>
+            <!-- Jiha dyal L-Ymn : Profil Utilisateur + Bouton Dark Mode -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <div id="user-nav-zone" class="flex items-center gap-1.5"></div>
+
+                <button id="theme-toggle-btn" onclick="toggleTheme()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all flex items-center justify-center cursor-pointer shadow-sm shrink-0" title="Changer le thème">
+                    <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -151,7 +159,7 @@
                             Planification & Calculs
                         </h3>
                         <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            Découpage WBS, estimation PERT ($DM$), Jours-Homme, réseaux MPM & PERT, diagramme de Gantt, chemin critique, marges (ML/MT) et coûts.
+                            Découpage WBS, estimation PERT (DM), Jours-Homme, réseaux MPM & PERT, diagramme de Gantt, chemin critique, marges (ML/MT) et coûts.
                         </p>
                     </div>
 
@@ -178,7 +186,7 @@
         <p>Module 202 : Adopter l'approche agile — Filière Développement Digital (Option Web Full Stack)</p>
     </footer>
 
-    <!-- Script Thème & Affichage des Meilleurs Scores -->
+    <!-- Script Thème, Profil Utilisateur & Meilleurs Scores -->
     <script>
         function updateThemeIcon() {
             const icon = document.getElementById('theme-icon');
@@ -214,8 +222,42 @@
             }
         }
 
+        function renderUserNav() {
+            const navZone = document.getElementById('user-nav-zone');
+            if (!navZone) return;
+            const userJson = localStorage.getItem('qcm_user');
+
+            if (userJson) {
+                const user = JSON.parse(userJson);
+                const shortName = user.nom_complet.split(' ')[0];
+                navZone.innerHTML = `
+                    <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-[11px] sm:text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                        <i class="fa-solid fa-user-check"></i>
+                        <span class="sm:hidden">${shortName}</span>
+                        <span class="hidden sm:inline">${user.nom_complet} (${user.groupe})</span>
+                    </div>
+                    <button onclick="logoutUser()" class="w-9 h-9 sm:w-auto sm:px-3 sm:py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 hover:bg-rose-100 text-xs font-bold transition-all flex items-center justify-center cursor-pointer" title="Déconnexion">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                `;
+            } else {
+                navZone.innerHTML = `
+                    <a href="login.html" class="px-2.5 py-2 sm:px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>Connexion</span>
+                    </a>
+                `;
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('qcm_user');
+            window.location.reload();
+        }
+
         updateThemeIcon();
         loadBestScores();
+        renderUserNav();
     </script>
 </body>
 </html>
