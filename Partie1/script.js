@@ -500,7 +500,7 @@ function getOptionButtonClass(optIdx, chosenAnswer, isAlreadyAnswered, correctId
         return base + "border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/60 hover:border-indigo-300 dark:hover:border-indigo-500 hover:bg-indigo-50/20 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 active:scale-[0.99]";
     }
 
-    // In Practice Mode: reveal colors instantly
+    // En mode entraînement : révéler immédiatement les couleurs de correction
     if (quizMode === 'practice') {
         if (optIdx === correctIdx) {
             return base + "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200";
@@ -511,7 +511,7 @@ function getOptionButtonClass(optIdx, chosenAnswer, isAlreadyAnswered, correctId
         return base + "border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40 opacity-50 text-slate-400 dark:text-slate-500";
     }
 
-    // In Exam Mode: only highlight user selection neutral indigo
+    // En mode examen : mettre uniquement en évidence le choix de l'utilisateur
     if (optIdx === chosenAnswer) {
         return base + "border-indigo-600 dark:border-indigo-500 bg-indigo-50/60 dark:bg-indigo-950/50 font-semibold text-slate-900 dark:text-white";
     }
@@ -698,6 +698,15 @@ function submitQuizFinal() {
     const score = correctCount;
     const total = activeQuestionsPool.length;
     const percentage = Math.round((score / total) * 100);
+
+    // Mise à jour du meilleur score local (Partie 1)
+    const prevBest = parseInt(localStorage.getItem('bestScore_p1') || '0', 10);
+    if (total === 20 && score > prevBest) {
+        localStorage.setItem('bestScore_p1', score);
+    }
+
+    // Sauvegarde automatique dans MySQL (Partie 1 = partie_id 1)
+    saveScoreToBackend(1, score, total, totalElapsedSeconds);
 
     // Remplissage du panneau récapitulatif
     document.getElementById('result-score-number').textContent = `${score}/${total}`;
@@ -983,7 +992,8 @@ function triggerCelebration() {
         }, 300);
     }
 }
-// ajouter function pour dark mode 
+
+// Gestion du thème sombre / clair (Dark / Light Mode)
 function initTheme() {
     const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -1014,13 +1024,30 @@ function updateThemeIcon() {
     }
 }
 
-// Lancement auto au chargement
-initTheme(); 
-// button de retour 
-    const finalPts = userAnswers.reduce((acc, ans, idx) => acc + (ans === activeQuestionsPool[idx].correctIndex ? 1 : 0), 0);
-    const prevBest = parseInt(localStorage.getItem('bestScore_p1') || '0');
-    if (activeQuestionsPool.length === 20 && finalPts > prevBest) {
-        localStorage.setItem('bestScore_p1', finalPts);
+// Initialisation du thème au chargement de la page
+initTheme();
+
+// Envoi du score final vers l'API backend pour enregistrement dans MySQL
+async function saveScoreToBackend(partieId, score, totalQuestions, tempsSecondes) {
+    const userJson = localStorage.getItem('qcm_user');
+    if (!userJson) return; // Conserve uniquement le score en localStorage si l'utilisateur n'est pas connecté
+
+    const user = JSON.parse(userJson);
+    try {
+        const res = await fetch('../api/save_score.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                user_id: user.id,
+                partie_id: partieId, // 1 pour la Partie 1, 2 pour la Partie 2
+                score: score,
+                total_questions: totalQuestions,
+                temps_secondes: tempsSecondes
+            })
+        });
+        const data = await res.json();
+        console.log("Sauvegarde BDD :", data.message);
+    } catch (err) {
+        console.error("Erreur sauvegarde score :", err);
     }
-    // Sauvegarde automatique dans MySQL (Partie 1 = partie_id 1)
-    saveScoreToBackend(1, finalPts, activeQuestionsPool.length, typeof elapsedSeconds !== 'undefined' ? elapsedSeconds : 0); 
+}

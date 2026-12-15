@@ -1,6 +1,6 @@
 /**
- * QCM Module 202 : Approche Agile - Partie 2
- * Planification, Ordonnancement (WBS, PERT, MPM, Gantt), Chemin Critique, Marges & Coûts
+- QCM Module 202 : Approche Agile - Partie 2
+- Planification, Ordonnancement (WBS, PERT, MPM, Gantt), Chemin Critique, Marges & Coûts
  */
 
 const QUIZ_QUESTIONS = [
@@ -344,9 +344,6 @@ function updateThemeIcon() {
     }
 }
 
-// ==========================================
-// MODAL MÉMO FORMULES (PARTIE 2)
-// ==========================================
 function openFormulasModal() {
     const modal = document.getElementById('formulas-modal');
     if (modal) modal.classList.remove('hidden');
@@ -707,6 +704,9 @@ function submitQuizFinal() {
         }
     }
 
+    // Sauvegarde automatique dans MySQL (Partie 2 = partie_id 2)
+    saveScoreToBackend(2, correctCount, total, totalElapsedSeconds);
+
     const headerBg = document.getElementById('result-header-bg');
     const appreciationEl = document.getElementById('result-user-appreciation');
     const subtitleEl = document.getElementById('result-user-subtitle');
@@ -927,3 +927,28 @@ function triggerVictoryConfetti() {
 
 // Initialisation du thème au chargement
 initTheme();
+
+// Envoi du score final vers l'API backend pour enregistrement dans MySQL
+async function saveScoreToBackend(partieId, score, totalQuestions, tempsSecondes) {
+    const userJson = localStorage.getItem('qcm_user');
+    if (!userJson) return; // Conserve uniquement le score en localStorage si l'utilisateur n'est pas connecté
+
+    const user = JSON.parse(userJson);
+    try {
+        const res = await fetch('../api/save_score.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                user_id: user.id,
+                partie_id: partieId, // 1 pour la Partie 1, 2 pour la Partie 2
+                score: score,
+                total_questions: totalQuestions,
+                temps_secondes: tempsSecondes
+            })
+        });
+        const data = await res.json();
+        console.log("Sauvegarde BDD :", data.message);
+    } catch (err) {
+        console.error("Erreur sauvegarde score :", err);
+    }
+}
